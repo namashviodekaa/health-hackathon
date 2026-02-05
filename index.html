@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rescuelink - Emergency Response System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <div class="logo-icon">R</div>
+                <span class="logo-text">Rescuelink</span>
+            </div>
+            <nav id="mainNav">
+                <button class="nav-link active" data-section="home">Home</button>
+                <button class="nav-link" data-section="doctors">Doctors</button>
+                <button class="nav-link" data-section="services">Services</button>
+                <button class="nav-link" data-section="contact">Contact</button>
+                <button class="emergency-btn" onclick="handleEmergency('General SOS')">
+                    <span>🚨</span> Emergency
+                </button>
+            </nav>
+            <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Home Section -->
+        <section id="home" class="section active">
+            <div class="hero">
+                <h1>Emergency Care When You Need It Most</h1>
+                <p>Quick access to medical services, 24/7 support, and expert care</p>
+                <button class="cta-btn" onclick="navigateTo('doctors')">📅 Book Appointment Now</button>
+            </div>
+
+            <div class="quick-actions">
+                <div class="action-card medical" onclick="handleEmergency('Medical')">
+                    <div class="action-icon">🏥</div>
+                    <h3>Medical Emergency</h3>
+                </div>
+                <div class="action-card accident" onclick="handleEmergency('Accident')">
+                    <div class="action-icon">🚗</div>
+                    <h3>Accident</h3>
+                </div>
+                <div class="action-card fire" onclick="handleEmergency('Fire')">
+                    <div class="action-icon">🔥</div>
+                    <h3>Fire Emergency</h3>
+                </div>
+                <div class="action-card women" onclick="handleEmergency('Women Safety')">
+                    <div class="action-icon">🛡️</div>
+                    <h3>Women Safety</h3>
+                </div>
+            </div>
+
+            <h2 style="font-size: 2rem; margin-bottom: 1rem; color: #1e293b;">Our Services</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">❤️</div>
+                    <h3>Cardiology</h3>
+                    <p>Expert heart care and treatment</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🦴</div>
+                    <h3>Orthopedics</h3>
+                    <p>Bone and joint specialists</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🧠</div>
+                    <h3>Neurology</h3>
+                    <p>Brain and nervous system care</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">👶</div>
+                    <h3>Pediatrics</h3>
+                    <p>Children's health specialists</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🚑</div>
+                    <h3>Emergency Care</h3>
+                    <p>24/7 emergency services</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">📡</div>
+                    <h3>Radiology</h3>
+                    <p>Advanced imaging services</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Doctors Section -->
+        <section id="doctors" class="section">
+            <h2 style="font-size: 2.5rem; margin-bottom: 2rem; color: #1e293b; text-align: center;">Our Expert Doctors</h2>
+            
+            <div class="form-container">
+                <h3 class="form-title">Book an Appointment</h3>
+                <div id="successMessage" class="success-message">
+                    ✅ Appointment booked successfully! We'll contact you soon.
+                </div>
+                <form id="appointmentForm">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" required placeholder="Enter your full name">
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" required placeholder="Enter your phone number">
+                    </div>
+                    <div class="form-group">
+                        <label for="department">Department</label>
+                        <select id="department" required>
+                            <option value="">Select Department</option>
+                            <option value="cardiology">Cardiology</option>
+                            <option value="orthopedics">Orthopedics</option>
+                            <option value="neurology">Neurology</option>
+                            <option value="pediatrics">Pediatrics</option>
+                            <option value="emergency">Emergency</option>
+                            <option value="radiology">Radiology</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="date">Preferred Date</label>
+                        <input type="date" id="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="time">Preferred Time</label>
+                        <input type="time" id="time" required>
+                    </div>
+                    <button type="submit" class="submit-btn">Book Appointment</button>
+                </form>
+            </div>
+
+            <h3 style="font-size: 2rem; margin: 3rem 0 2rem; color: #1e293b; text-align: center;">Meet Our Doctors</h3>
+            <div class="doctors-grid">
+                <div class="doctor-card">
+                    <div class="doctor-avatar">👨‍⚕️</div>
+                    <h4 class="doctor-name">Dr. Rajesh Kumar</h4>
+                    <p class="doctor-specialty">Cardiologist</p>
+                    <p class="doctor-info"> +91 98765 43210</p>
+                    <p class="doctor-info"> Mon-Fri: 9 AM - 5 PM</p>
+                    <p class="doctor-info"> 15 years experience</p>
+                </div>
+                <div class="doctor-card">
+                    <div class="doctor-avatar">👩‍⚕️</div>
+                    <h4 class="doctor-name">Dr. Priya Sharma</h4>
+                    <p class="doctor-specialty">Pediatrician</p>
+                    <p class="doctor-info">+91 98765 43211</p>
+                    <p class="doctor-info"> Mon-Sat: 10 AM - 6 PM</p>
+                    <p class="doctor-info"> 12 years experience</p>
+                </div>
+                <div class="doctor-card">
+                    <div class="doctor-avatar">👨‍⚕️</div>
+                    <h4 class="doctor-name">Dr. Amit Patel</h4>
+                    <p class="doctor-specialty">Orthopedic Surgeon</p>
+                    <p class="doctor-info">+91 98765 43212</p>
+                    <p class="doctor-info"> Tue-Sun: 8 AM - 4 PM</p>
+                    <p class="doctor-info"> 18 years experience</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services" class="section">
+            <h2 style="font-size: 2.5rem; margin-bottom: 2rem; color: #1e293b; text-align: center;">Our Medical Services</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">❤️</div>
+                    <h3>Cardiology</h3>
+                    <p>Complete heart care including ECG, ECHO, stress tests, and cardiac catheterization. Expert treatment for all heart conditions.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🦴</div>
+                    <h3>Orthopedics</h3>
+                    <p>Joint replacement, fracture care, sports injuries, and spine surgery. Advanced orthopedic treatments available.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🧠</div>
+                    <h3>Neurology</h3>
+                    <p>Expert care for brain, spine, and nervous system disorders. Advanced diagnostic and treatment facilities.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">👶</div>
+                    <h3>Pediatrics</h3>
+                    <p>Comprehensive children's healthcare from newborns to adolescents. Vaccination and growth monitoring.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🚑</div>
+                    <h3>Emergency Care</h3>
+                    <p>24/7 emergency services with fully equipped trauma center. Immediate care for critical conditions.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">📡</div>
+                    <h3>Radiology</h3>
+                    <p>State-of-the-art imaging services including X-ray, CT scan, MRI, and ultrasound for accurate diagnosis.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">💊</div>
+                    <h3>Pharmacy</h3>
+                    <p>24/7 in-house pharmacy with wide range of medicines. Home delivery available for your convenience.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🔬</div>
+                    <h3>Laboratory</h3>
+                    <p>Advanced diagnostic lab with fast and accurate results. Complete range of blood tests and pathology services.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section">
+            <h2 style="font-size: 2.5rem; margin-bottom: 2rem; color: #1e293b; text-align: center;">Contact Us</h2>
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <h3>📍 Location</h3>
+                    <div class="contact-item">
+                        <span class="contact-icon">🏥</span>
+                        <span>Rescuelink Hospital<br>Byasanagar, Odisha, India</span>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">🗺️</span>
+                        <span>Near City Center, Main Road</span>
+                    </div>
+                </div>
+
+                <div class="contact-card">
+                    <h3>📞 Phone Numbers</h3>
+                    <div class="contact-item">
+                        <span class="contact-icon">🚨</span>
+                        <span><strong>Emergency:</strong> 108 / 102</span>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">📱</span>
+                        <span><strong>Appointments:</strong> +91 98765 43210</span>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">☎️</span>
+                        <span><strong>General:</strong> +91 98765 43211</span>
+                    </div>
+                </div>
+
+                <div class="contact-card">
+                    <h3>🕒 Working Hours</h3>
+                    <div class="contact-item">
+                        <span class="contact-icon">🏥</span>
+                        <span><strong>Emergency:</strong> 24/7 Open</span>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">👨‍⚕️</span>
+                        <span><strong>OPD:</strong> 8 AM - 8 PM</span>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">💊</span>
+                        <span><strong>Pharmacy:</strong> 24/7 Open</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-container" style="margin-top: 3rem;">
+                <h3 class="form-title">Send Us a Message</h3>
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="contactName">Your Name</label>
+                        <input type="text" id="contactName" required placeholder="Enter your name">
+                    </div>
+                    <div class="form-group">
+                        <label for="contactEmail">Email Address</label>
+                        <input type="email" id="contactEmail" required placeholder="Enter your email">
+                    </div>
+                    <div class="form-group">
+                        <label for="contactMessage">Message</label>
+                        <input type="text" id="contactMessage" required placeholder="Your message" style="height: 100px;">
+                    </div>
+                    <button type="submit" class="submit-btn">Send Message</button>
+                </form>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
